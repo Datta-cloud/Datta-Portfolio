@@ -1,994 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Dattatray Hadke — AI & Data Science Engineer. Building intelligent systems with Python, NLP, LLMs, and modern web technologies." />
-  <meta name="keywords" content="AI Engineer, Data Science, Machine Learning, NLP, Python, Portfolio" />
-  <meta name="author" content="Dattatray Hadke" />
-  <meta property="og:title" content="Dattatray Hadke — AI & Data Science Engineer" />
-  <meta property="og:description" content="Building intelligent systems one project at a time." />
-  <meta property="og:type" content="website" />
-  <title>Dattatray Hadke — AI & Data Science Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dattatray Hadke — AI &amp; Data Science Engineer</title>
+  <meta name="description" content="Explore Dattatray Hadke’s work in applied machine learning, generative AI and Python APIs. Final-year AI and Data Science student at VIIT Pune.">
+  <meta property="og:title" content="Dattatray Hadke — AI &amp; Data Science">
+  <meta property="og:description" content="Selected projects, source code and résumé. Based in Pune, India.">
+  <meta property="og:image" content="https://datta-portfolio-tau.vercel.app/assets/preview.jpg">
+  <meta property="og:url" content="https://datta-portfolio-tau.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://datta-portfolio-tau.vercel.app/">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>try { if(localStorage.getItem('dhTheme')==='dark') document.documentElement.dataset.theme='dark' } catch {}</script>
+  <script src="script.js" defer></script>
 </head>
-<body>
-
-  <div class="loader" id="loader">
-    <div class="loader-inner">
-      <div class="loader-logo">DH</div>
-      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
-      <div class="loader-text" id="loaderText">Initializing...</div>
+<body id="home">
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13.6A9 9 0 0 1 10.4 3.2 9 9 0 1 0 20.8 13.6Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.2c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.03 1.77 2.72 1.26 3.38.96.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.46-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.07 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.59.24 2.77.12 3.07.75.82 1.2 1.85 1.2 3.12 0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.22c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5Zm1.8 8h3v10h-3Zm1.5-4.9a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm3.9 4.9v10h3v-5.1c0-2.8 3.6-3.1 3.6 0v5.1h3V14c0-5.8-5.1-5.4-6.6-3V9.5Z"/></symbol>
+  <symbol id="leetcode" viewBox="0 0 24 24"><path stroke-width="2.8" d="M15 2 4 13a3.7 3.7 0 0 0 0 5l3.3 3.1c1.3 1.1 4.3 1.1 5.6 0l2.6-2.4M8 9c2-2.2 4.4-1.9 6.1-.3l2 2M10 15h11"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3Q9 11 2 12q7 1 8 9 1-8 8-9-7-1-8-9ZM19 2v6m-3-3h6m-2 12v4m-2-2h4"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+</svg>
+<a href="#projects" class="skip">Skip to projects</a>
+<header class="wrap">
+  <div class="navbar glass">
+    <a href="#home" class="brand" aria-label="Dattatray Hadke home">DH<span>.</span></a>
+    <nav aria-label="Main" id="nav">
+      <a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="icon theme" aria-label="Toggle dark theme"><svg><use href="#moon"/></svg></button>
+      <a href="#contact" class="btn dark">Let’s talk <svg><use href="#external"/></svg></a>
+      <button class="icon menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu"><svg><use href="#menu"/></svg></button>
     </div>
   </div>
-
-  <div class="scroll-progress" id="scrollProgress"></div>
-
-  <div class="scroll-indicator" id="scrollIndicator">
-    <div class="scroll-line"></div>
-  </div>
-
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="#hero" class="nav-logo">
-        <span class="logo-bracket">[</span>DH<span class="logo-bracket">]</span>
-      </a>
-      <div class="nav-links" id="navLinks">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#contact" class="nav-link">Contact</a>
+</header>
+<main>
+  <div id="hero" class="wrap">
+    <div class="intro">
+      <div class="status"><i></i>Open to opportunities</div>
+      <h1>Dattatray <span>Hadke.</span></h1>
+      <p class="role">AI &amp; Data Science Engineer</p>
+      <p class="summary">I build Python apps that answer questions about PDFs, recommend crops and flag payment errors.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View projects <svg class="down"><use href="#arrow"/></svg></a>
+        <a class="btn secondary" href="Dattatray_Hadke_Resume.pdf" download><svg><use href="#download"/></svg> Résumé</a>
       </div>
-      <a href="#contact" class="nav-cta magnetic-btn">
-        <span>Hire Me</span>
-        <div class="btn-glow"></div>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <section class="hero" id="hero">
-    <canvas class="neural-canvas" id="neuralCanvas"></canvas>
-    <div class="hero-ambient"></div>
-
-    <div class="hero-content">
-      <div class="hero-badge reveal-up">
-        <span class="badge-dot"></span>
-        Open To Opportunities
-      </div>
-
-      <h1 class="hero-name reveal-up">
-        <span class="name-sub">Hi, I'm</span>
-        <span class="name-main">Dattatray<br/>Hadke</span>
-      </h1>
-
-      <div class="hero-title reveal-up">
-        <span class="title-static">AI &amp; Data Science</span>
-        <span class="title-typing" id="typingEl"></span>
-        <span class="cursor-blink">|</span>
-      </div>
-
-      <p class="hero-desc reveal-up">
-        Crafting intelligent systems with LLMs, NLP &amp; Python.<br/>
-        From idea to deployment — end-to-end.
-      </p>
-
-      <div class="hero-actions reveal-up">
-        <a href="#projects" class="btn-primary magnetic-btn">
-          <span>View Work</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="btn-glow"></div>
-        </a>
-        <a href="Dattatray_Hadke_Resume.pdf" class="btn-ghost magnetic-btn" download="Dattatray_Hadke_Resume.pdf">
-          <span>Download CV</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v9M4 8l4 4 4-4M2 14h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="https://github.com/Datta-cloud" target="_blank" class="btn-icon magnetic-btn" aria-label="GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-        </a>
-        <a href="https://linkedin.com/in/dattatray" target="_blank" class="btn-icon magnetic-btn" aria-label="LinkedIn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-        <button class="btn-icon magnetic-btn copy-email-btn" id="heroCopyEmail" aria-label="Copy Email" title="Copy Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-tooltip" id="heroCopyTooltip">Copy Email</span>
-        </button>
-      </div>
-
-      <div class="hero-achievements reveal-up">
-        <div class="achievement-card glass-card">
-          <div class="achievement-number">9.0</div>
-          <div class="achievement-label">CGPA</div>
-          <div class="achievement-desc">Academic Excellence</div>
-        </div>
-        <div class="achievement-card glass-card">
-          <div class="achievement-number">10+</div>
-          <div class="achievement-label">Live Projects</div>
-          <div class="achievement-desc">Production Deployed</div>
-        </div>
-        <div class="achievement-card glass-card">
-          <div class="achievement-number">12+</div>
-          <div class="achievement-label">Technologies</div>
-          <div class="achievement-desc">AI/ML & Full-Stack</div>
-        </div>
-        <div class="achievement-card glass-card">
-          <div class="achievement-number">4</div>
-          <div class="achievement-label">Certifications</div>
-          <div class="achievement-desc">AI & Deep Learning</div>
-        </div>
+      <div class="profiles">
+        <a href="https://github.com/Datta-cloud" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#gh"/></svg></a>
+        <a href="https://www.linkedin.com/in/dattatrayhadke/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a>
+        <a href="https://leetcode.com/u/DattaHadke/" target="_blank" rel="noopener" aria-label="LeetCode"><svg><use href="#leetcode"/></svg></a>
+        <span><svg><use href="#pin"/></svg>Pune, India</span>
       </div>
     </div>
-
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </section>
-
-  <div class="tech-marquee-wrapper">
-    <div class="tech-marquee-track">
-      <div class="marquee-pill"><span class="tech-icon">⚡</span> LangGraph</div>
-      <div class="marquee-pill"><span class="tech-icon">🐍</span> Python</div>
-      <div class="marquee-pill"><span class="tech-icon">🤖</span> Google Gemini</div>
-      <div class="marquee-pill"><span class="tech-icon">🧠</span> LangChain</div>
-      <div class="marquee-pill"><span class="tech-icon">🚀</span> Groq / LLaMA 3.1</div>
-      <div class="marquee-pill"><span class="tech-icon">📊</span> ChromaDB Vector Store</div>
-      <div class="marquee-pill"><span class="tech-icon">⚙️</span> FastAPI &amp; REST APIs</div>
-      <div class="marquee-pill"><span class="tech-icon">📈</span> Scikit-learn &amp; CNNs</div>
-      <div class="marquee-pill"><span class="tech-icon">🌐</span> Next.js &amp; React</div>
-      <div class="marquee-pill"><span class="tech-icon">🧪</span> Streamlit Cloud</div>
-      <div class="marquee-pill"><span class="tech-icon">📦</span> Docker &amp; Linux</div>
-      <div class="marquee-pill"><span class="tech-icon">🗄️</span> MySQL &amp; MongoDB</div>
-      <!-- Duplicate for infinite seamless scroll -->
-      <div class="marquee-pill"><span class="tech-icon">⚡</span> LangGraph</div>
-      <div class="marquee-pill"><span class="tech-icon">🐍</span> Python</div>
-      <div class="marquee-pill"><span class="tech-icon">🤖</span> Google Gemini</div>
-      <div class="marquee-pill"><span class="tech-icon">🧠</span> LangChain</div>
-      <div class="marquee-pill"><span class="tech-icon">🚀</span> Groq / LLaMA 3.1</div>
-      <div class="marquee-pill"><span class="tech-icon">📊</span> ChromaDB Vector Store</div>
-      <div class="marquee-pill"><span class="tech-icon">⚙️</span> FastAPI &amp; REST APIs</div>
-      <div class="marquee-pill"><span class="tech-icon">📈</span> Scikit-learn &amp; CNNs</div>
-      <div class="marquee-pill"><span class="tech-icon">🌐</span> Next.js &amp; React</div>
-      <div class="marquee-pill"><span class="tech-icon">🧪</span> Streamlit Cloud</div>
-      <div class="marquee-pill"><span class="tech-icon">📦</span> Docker &amp; Linux</div>
-      <div class="marquee-pill"><span class="tech-icon">🗄️</span> MySQL &amp; MongoDB</div>
+    <div class="scene" aria-hidden="true">
+      <div class="orbit o1"></div><div class="orbit o2"></div>
+      <div class="shadow"></div>
+      <img class="knot" width="1280" height="1145" src="assets/knot.webp" alt="" fetchpriority="high">
+      <div class="float python glass"><img src="assets/python.svg" alt="" width="27" height="27">Python</div>
+      <div class="float ai glass"><svg><use href="#spark"/></svg>GenAI</div>
+      <div class="float ml glass"><svg><use href="#layers"/></svg>Machine Learning</div>
+      <i class="ball b1"></i><i class="ball b2"></i><i class="ball b3"></i>
     </div>
   </div>
-
-  <section class="about section" id="about">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">01 / About</span>
-        <h2 class="section-title">Engineered for <span class="gradient-text">Intelligence</span></h2>
+  <section id="projects" class="wrap">
+    <div class="section-head"><h2>Selected projects<span>.</span></h2>
+      <button class="all" aria-expanded="false" aria-controls="extra">View all projects <svg><use href="#arrow"/></svg></button>
+    </div>
+    <div id="featured" class="grid"></div>
+    <div id="extra" hidden>
+      <div class="filter"><div class="categories" role="group" aria-label="Filter projects"></div>
+        <input type="search" placeholder="Search projects or tools" aria-label="Search projects or tools">
       </div>
-
-      <div class="about-grid">
-        <div class="about-left reveal-left">
-          <div class="about-image-wrap glass-card">
-            <div class="about-avatar">
-              <img src="https://avatars.githubusercontent.com/u/223528955?v=4" alt="Dattatray Hadke" loading="lazy" />
-              <div class="avatar-ring"></div>
-            </div>
-            <div class="about-badge-float glass-card">
-              <span class="badge-dot pulse"></span>
-              Available for roles
-            </div>
-          </div>
-        </div>
-
-        <div class="about-right reveal-right">
-          <p class="about-intro">
-            I'm an AI & Data Science engineer passionate about building real-world intelligent systems — from NLP pipelines to LLM-powered applications. I translate complex AI concepts into clean, deployable products.
-          </p>
-          <p class="about-body">
-            My work spans resume intelligence, video analysis AI, document RAG systems, payment reconciliation, steganography tools, mental health AI, and sentiment systems — all crafted with Python, modern LLMs, and thoughtful engineering.
-          </p>
-
-          <div class="about-cards">
-            <div class="about-info-card glass-card">
-              <div class="info-icon">🎓</div>
-              <div class="info-content">
-                <div class="info-label">Education</div>
-                <div class="info-value">B.Tech — AI & Data Science</div>
-              </div>
-            </div>
-            <div class="about-info-card glass-card">
-              <div class="info-icon">📍</div>
-              <div class="info-content">
-                <div class="info-label">Location</div>
-                <div class="info-value">Maharashtra, India</div>
-              </div>
-            </div>
-            <div class="about-info-card glass-card">
-              <div class="info-icon">💼</div>
-              <div class="info-content">
-                <div class="info-label">Status</div>
-                <div class="info-value">Seeking Internship / Placement</div>
-              </div>
-            </div>
-            <div class="about-info-card glass-card">
-              <div class="info-icon">⚡</div>
-              <div class="info-content">
-                <div class="info-label">Focus</div>
-                <div class="info-value">AI Engineering · NLP · LLMs</div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <p class="empty" hidden role="status">No projects match. Try another keyword or category.</p>
+      <div class="grid" id="archive"></div>
+    </div>
+    <noscript><a href="https://github.com/Datta-cloud">View my work on GitHub</a></noscript>
+  </section>
+  <section id="skills" class="wrap">
+    <h2>Technical skills<span>.</span></h2>
+    <div class="skillset">
+      <article class="glass"><svg><use href="#spark"/></svg><h3>Machine learning &amp; AI</h3><p>Scikit-learn, TensorFlow, CNNs, NLP, LangChain, LangGraph, Gemini, retrieval-augmented generation and prompt engineering</p></article>
+      <article class="glass"><svg><use href="#code"/></svg><h3>Languages &amp; backend</h3><p>Python, Java, SQL, FastAPI, Flask, Pydantic, REST APIs, pytest and Git</p></article>
+      <article class="glass"><svg><use href="#data"/></svg><h3>Data &amp; storage</h3><p>NumPy, Pandas, Matplotlib, Seaborn, MySQL, PostgreSQL, MongoDB and ChromaDB</p></article>
+      <article class="glass"><svg><use href="#layers"/></svg><h3>Web &amp; deployment</h3><p>HTML, CSS, JavaScript, React, Streamlit, Docker, Render and Vercel</p></article>
+    </div>
+  </section>
+  <section id="about" class="wrap">
+    <h2>About me<span>.</span></h2>
+    <div class="about-grid">
+      <div><p>I’m Datta, a final-year AI &amp; Data Science student at Vishwakarma Institute of Information Technology in Pune.</p>
+      <p>I like working on the details that help people trust an AI tool. In DocuMind, that means showing the page behind an answer. In my crop advisor, it means keeping the original model ranking available if the weather service goes down.</p>
+      <p>I’m looking for internships and graduate roles in applied AI, machine learning and backend development.</p>
+      <a class="textlink" href="https://leetcode.com/u/DattaHadke/" target="_blank" rel="noopener">200+ problems solved on LeetCode <svg><use href="#external"/></svg></a></div>
+      <div class="education glass">
+        <h3>Education</h3>
+        <p>B.Tech in AI &amp; Data Science<br>VIIT Pune · 2023–2027 · 9.00 CGPA</p>
+        <h3>Certifications &amp; training</h3>
+        <ul><li>Machine Learning with Python · IBM</li><li>Deep Learning Specialization · Coursera</li><li>AI Bootcamp · C-DAC Pune &amp; VIIT</li><li>AI Tools &amp; ChatGPT Workshop · be10x</li></ul>
       </div>
     </div>
   </section>
-
-  <section class="skills section" id="skills">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">02 / Expertise</span>
-        <h2 class="section-title">Technical <span class="gradient-text">Arsenal</span></h2>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-category glass-card reveal-up">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon">🤖</div>
-            <h3>AI & Data Science</h3>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <div class="skill-name">Machine & Deep Learning (CNN)</div>
-              <div class="skill-pct">90%</div>
-              <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-name">NLP & Scikit-learn</div>
-              <div class="skill-pct">85%</div>
-              <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-name">Data Science (Pandas, NumPy)</div>
-              <div class="skill-pct">95%</div>
-              <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-category glass-card reveal-up" data-delay="100">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon">💻</div>
-            <h3>Development & Tools</h3>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <div class="skill-name">Python, C++, SQL</div>
-              <div class="skill-pct">90%</div>
-              <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-name">Web (ReactJS, Flask, Node.js)</div>
-              <div class="skill-pct">85%</div>
-              <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-name">Cloud & DevOps (Docker, AWS)</div>
-              <div class="skill-pct">75%</div>
-              <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-category glass-card reveal-up" data-delay="200">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon">📊</div>
-            <h3>Core CS & Databases</h3>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <div class="skill-name">Data Structures & Algorithms</div>
-              <div class="skill-pct">85%</div>
-              <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-name">DBMS (MySQL, MongoDB)</div>
-              <div class="skill-pct">80%</div>
-              <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-name">Operating Systems & Networks</div>
-              <div class="skill-pct">75%</div>
-              <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="expertise-areas reveal-up">
-        <div class="expertise-header">
-          <h3>Areas of Expertise</h3>
-        </div>
-        <div class="expertise-grid">
-          <div class="expertise-item glass-card">
-            <div class="expertise-icon">🧠</div>
-            <h4>Machine Learning & AI</h4>
-            <p>Building predictive models with TensorFlow, Keras, scikit-learn, and deep neural networks</p>
-          </div>
-          <div class="expertise-item glass-card">
-            <div class="expertise-icon">💬</div>
-            <h4>Generative AI & LLMs</h4>
-            <p>Developing AI chatbots, prompt engineering, and integrating Gemini, Groq APIs</p>
-          </div>
-          <div class="expertise-item glass-card">
-            <div class="expertise-icon">📊</div>
-            <h4>Data Science & Analytics</h4>
-            <p>Data analysis, visualization, statistical modeling with Pandas, NumPy, Matplotlib</p>
-          </div>
-          <div class="expertise-item glass-card">
-            <div class="expertise-icon">🌐</div>
-            <h4>Web Development</h4>
-            <p>Full-stack applications with React, Flask, Node.js, HTML, CSS, SQL databases</p>
-          </div>
-        </div>
+  <section class="wrap" id="contact">
+    <div class="contact glass">
+      <h2>Let’s talk<span>.</span></h2>
+      <p>Have a role or a project in mind? Reach out on LinkedIn.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.linkedin.com/in/dattatrayhadke/" target="_blank" rel="noopener"><svg><use href="#linkedin"/></svg> LinkedIn</a>
+        <a class="btn secondary" href="https://github.com/Datta-cloud" target="_blank" rel="noopener"><svg><use href="#gh"/></svg> GitHub</a>
       </div>
     </div>
   </section>
-
-  <section class="projects section" id="projects">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">03 / Portfolio</span>
-        <h2 class="section-title">Featured <span class="gradient-text">Work</span></h2>
-      </div>
-
-      <div class="project-controls reveal-up">
-        <div class="project-search-wrap">
-          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="projectSearch" class="project-search-input" placeholder="Search 11 projects by tech or domain (e.g. LangGraph, Gemini, Streamlit, FastAPI)..." aria-label="Search projects" />
-          <button id="searchClear" class="search-clear-btn" aria-label="Clear search" style="display:none">&times;</button>
-        </div>
-
-        <div class="project-filter-tabs">
-          <button class="filter-tab active magnetic-btn" data-filter="all">All Projects <span class="filter-count">11</span></button>
-          <button class="filter-tab magnetic-btn" data-filter="genai">GenAI &amp; LLMs <span class="filter-count">6</span></button>
-          <button class="filter-tab magnetic-btn" data-filter="ml">Machine Learning <span class="filter-count">3</span></button>
-          <button class="filter-tab magnetic-btn" data-filter="web">Full-Stack &amp; Security <span class="filter-count">2</span></button>
-        </div>
-      </div>
-
-      <div class="projects-grid">
-        <!-- 1. AI Resume Analyzer -->
-        <div class="project-card glass-card featured reveal-up tilt-card" data-delay="0" data-category="genai" data-keywords="groq llama 3.1 spacy streamlit nlp ats resume parser python scikit-learn">
-          <div class="project-badge-group">
-            <span class="project-featured-tag">⭐ Featured System</span>
-            <span class="project-badge live"><span class="badge-dot-live"></span> Live Demo</span>
-          </div>
-          <div class="project-visual">
-            <div class="project-icon-bg">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <rect width="48" height="48" rx="12" fill="rgba(0,245,212,0.1)"/>
-                <path d="M14 12h20v4H14zM14 20h16v4H14zM14 28h12v4H14zM32 32l4-4 4 4M36 28v10" stroke="#00F5D4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="project-glow"></div>
-          </div>
-          <div class="project-body">
-            <div class="metric-chip">⚡ ATS Match Scoring &amp; Groq LLaMA 3.1</div>
-            <h3 class="project-title">AI Resume Analyzer</h3>
-            <p class="project-desc">ATS-style resume evaluation using NLP + LLaMA 3.1 via Groq. Extracts skills, calculates match scores, and generates AI-powered improvement suggestions against any job description.</p>
-            <div class="project-tech">
-              <span>Python</span><span>Groq</span><span>LLaMA 3.1</span><span>spaCy</span><span>Streamlit</span><span>scikit-learn</span>
-            </div>
-            <div class="project-links">
-              <a href="https://resume-checker-07.streamlit.app" target="_blank" class="project-link-live magnetic-btn">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8h5M8 5.5l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Live Demo
-              </a>
-              <a href="https://github.com/Datta-cloud/resume-analyzer" target="_blank" class="project-link-gh">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. SmartTube AI -->
-        <div class="project-card glass-card reveal-up tilt-card" data-delay="100" data-category="genai" data-keywords="youtube gemini ai streamlit python study summarization quizzes notes flashcards">
-          <div class="project-badge-group">
-            <span class="project-badge live"><span class="badge-dot-live"></span> Live Demo</span>
-          </div>
-          <div class="project-visual">
-            <div class="project-icon-bg">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <rect width="48" height="48" rx="12" fill="rgba(123,97,255,0.1)"/>
-                <rect x="10" y="14" width="28" height="20" rx="3" stroke="#7B61FF" stroke-width="1.5"/>
-                <path d="M20 20l8 4-8 4V20z" fill="#7B61FF"/>
-              </svg>
-            </div>
-            <div class="project-glow" style="--glow-color: rgba(123,97,255,0.3)"></div>
-          </div>
-          <div class="project-body">
-            <div class="metric-chip">🎬 Gemini AI Multimodal Study Kits</div>
-            <h3 class="project-title">SmartTube AI</h3>
-            <p class="project-desc">AI platform that transforms any YouTube video into a complete study kit — summaries, MCQ quizzes, flashcards, notes, and real-world applications powered by Gemini AI.</p>
-            <div class="project-tech">
-              <span>Python</span><span>Gemini AI</span><span>Streamlit</span><span>YouTube API</span>
-            </div>
-            <div class="project-links">
-              <a href="https://smart-tube.streamlit.app" target="_blank" class="project-link-live magnetic-btn" style="--btn-color: #7B61FF">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8h5M8 5.5l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Live Demo
-              </a>
-              <a href="https://github.com/Datta-cloud/SmartTube-AI" target="_blank" class="project-link-gh">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Steganography Studio -->
-        <div class="project-card glass-card reveal-up tilt-card" data-delay="200" data-category="web" data-keywords="flask python lsb audio image pillow security encryption steganography qrcode">
-          <div class="project-badge-group">
-            <span class="project-badge live"><span class="badge-dot-live"></span> Live Demo</span>
-          </div>
-          <div class="project-visual">
-            <div class="project-icon-bg">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <rect width="48" height="48" rx="12" fill="rgba(0,245,212,0.08)"/>
-                <rect x="10" y="10" width="28" height="28" rx="4" stroke="#00F5D4" stroke-width="1.5"/>
-                <circle cx="18" cy="18" r="3" stroke="#00F5D4" stroke-width="1.5"/>
-                <path d="M10 30l8-8 6 6 4-4 10 10" stroke="#00F5D4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="30" cy="26" r="2" fill="#7B61FF"/>
-              </svg>
-            </div>
-            <div class="project-glow"></div>
-          </div>
-          <div class="project-body">
-            <div class="metric-chip">🔒 Dual Image &amp; Audio LSB Steganography</div>
-            <h3 class="project-title">Steganography Studio</h3>
-            <p class="project-desc">Web app to hide and extract secret messages in images and audio files using LSB steganography — built with Python, Flask, and Pillow. Dual encode/decode interface.</p>
-            <div class="project-tech">
-              <span>Python</span><span>Flask</span><span>Pillow</span><span>HTML</span><span>LSB</span>
-            </div>
-            <div class="project-links">
-              <a href="https://steganography-studio.onrender.com/" target="_blank" class="project-link-live magnetic-btn">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8h5M8 5.5l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Live Demo
-              </a>
-              <a href="https://github.com/Datta-cloud/steganography-studio" target="_blank" class="project-link-gh">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Crop Recommendation System -->
-        <div class="project-card glass-card reveal-up tilt-card" data-delay="300" data-category="ml" data-keywords="flask tensorflow scikit-learn cnn machine learning agriculture classification random forest render">
-          <div class="project-badge-group">
-            <span class="project-badge live"><span class="badge-dot-live"></span> Live Demo</span>
-          </div>
-          <div class="project-visual">
-            <div class="project-icon-bg">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <rect width="48" height="48" rx="12" fill="rgba(16,217,138,0.08)"/>
-                <path d="M24 12v24m-8-12h16" stroke="#10d98a" stroke-width="1.5" stroke-linecap="round"/>
-                <circle cx="24" cy="24" r="16" stroke="#10d98a" stroke-width="1.5"/>
-              </svg>
-            </div>
-            <div class="project-glow" style="--glow-color: rgba(16,217,138,0.3)"></div>
-          </div>
-          <div class="project-body">
-            <div class="metric-chip">🎯 99.3% ML Accuracy (Random Forest)</div>
-            <h3 class="project-title">Crop Recommendation System</h3>
-            <p class="project-desc">Predictive agriculture system featuring a responsive farmer dashboard. Trained a Random Forest classifier on 2,200 entries achieving 99.3% accuracy, deployed live on Render.</p>
-            <div class="project-tech">
-              <span>Python</span><span>TensorFlow</span><span>Scikit-learn</span><span>Flask</span><span>CNN</span>
-            </div>
-            <div class="project-links">
-              <a href="https://crop-recommendation-system-js1c.onrender.com/" target="_blank" class="project-link-live magnetic-btn" style="--btn-color: #10d98a">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8h5M8 5.5l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Live Demo
-              </a>
-              <a href="https://github.com/Datta-cloud/crop-recommendation-system" target="_blank" class="project-link-gh">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. LLM Gemini Chatbot -->
-        <div class="project-card glass-card reveal-up tilt-card" data-delay="400" data-category="genai" data-keywords="streamlit gemini api llm conversational python chatbot google cloud">
-          <div class="project-badge-group">
-            <span class="project-badge live"><span class="badge-dot-live"></span> Live Demo</span>
-          </div>
-          <div class="project-visual">
-            <div class="project-icon-bg">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <rect width="48" height="48" rx="12" fill="rgba(0,245,212,0.08)"/>
-                <path d="M16 20h16M16 24h12M16 28h16" stroke="#00F5D4" stroke-width="1.5" stroke-linecap="round"/>
-                <circle cx="32" cy="28" r="4" stroke="#00F5D4" stroke-width="1.5"/>
-                <path d="M32 26v4" stroke="#00F5D4" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="project-glow" style="--glow-color: rgba(0,245,212,0.3)"></div>
-          </div>
-          <div class="project-body">
-            <div class="metric-chip">💬 Real-time Gemini API Streaming</div>
-            <h3 class="project-title">LLM Gemini Chatbot</h3>
-            <p class="project-desc">AI-powered conversational chatbot built with Google Gemini API. Features clean Streamlit UI, real-time responses, secure API key handling, and seamless cloud deployment.</p>
-            <div class="project-tech">
-              <span>Python</span><span>Streamlit</span><span>Gemini API</span><span>LLM</span>
-            </div>
-            <div class="project-links">
-              <a href="https://llm-gemini-chatbot.streamlit.app" target="_blank" class="project-link-live magnetic-btn" style="--btn-color: #00F5D4">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8h5M8 5.5l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Live Demo
-              </a>
-              <a href="https://github.com/Datta-cloud/LLM-Gemini-Chatbot" target="_blank" class="project-link-gh">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. DocuMind AI RAG -->
-        <div class="project-card glass-card reveal-up tilt-card" data-delay="100" data-category="genai" data-keywords="rag langchain chromadb mistral ai gemini vector embeddings pdf book chat mmr retrieval">
-          <div class="project-badge-group">
-            <span class="project-badge live"><span class="badge-dot-live"></span> Live Demo</span>
-          </div>
-          <div class="project-visual">
-            <div class="project-icon-bg">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <rect width="48" height="48" rx="12" fill="rgba(123,97,255,0.1)"/>
-                <path d="M12 16C12 14.8954 12.8954 14 14 14H24V34H14C12.8954 34 12 33.1046 12 32V16Z" stroke="#7B61FF" stroke-width="1.5"/>
-                <path d="M36 16C36 14.8954 35.1046 14 34 14H24V34H34C35.1046 34 36 33.1046 36 32V16Z" stroke="#7B61FF" stroke-width="1.5"/>
-                <path d="M17 19H21M17 23H21M27 19H31M27 23H31" stroke="#7B61FF" stroke-width="1.5" stroke-linecap="round"/>
-                <circle cx="24" cy="20" r="3" fill="#00F5D4"/>
-              </svg>
-            </div>
-            <div class="project-glow" style="--glow-color: rgba(123,97,255,0.3)"></div>
-          </div>
-          <div class="project-body">
-            <div class="metric-chip">📚 MMR ChromaDB Retrieval-Augmented Generation</div>
-            <h3 class="project-title">DocuMind AI &mdash; RAG System</h3>
-            <p class="project-desc">Retrieval-Augmented Generation platform for contextual Q&amp;A over books and PDF documents. Utilizes Mistral AI embeddings, ChromaDB vector indexing, and LangChain MMR retrieval with Google Gemini.</p>
-            <div class="project-tech">
-              <span>Python</span><span>LangChain</span><span>ChromaDB</span><span>Mistral AI</span><span>Gemini API</span><span>Streamlit</span>
-            </div>
-            <div class="project-links">
-              <a href="https://ragchatbot7.streamlit.app/" target="_blank" class="project-link-live magnetic-btn" style="--btn-color: #7B61FF">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8h5M8 5.5l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Live Demo
-              </a>
-              <a href="https://github.com/Datta-cloud/DocuMind-AI-RAG-" target="_blank" class="project-link-gh">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 7. PayRecon AI -->
-        <div class="project-card glass-card reveal-up tilt-card" data-delay="200" data-category="genai" data-keywords="fintech financial reconciliation gemini ai pandas transactions bank anomaly discrepancy detection payments">
-          <div class="project-badge-group">
-            <span class="project-badge live"><span class="badge-dot-live"></span> Live Demo</span>
-          </div>
-          <div class="project-visual">
-            <div class="project-icon-bg">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <rect width="48" height="48" rx="12" fill="rgba(255,184,0,0.1)"/>
-                <rect x="11" y="14" width="26" height="20" rx="3" stroke="#FFB800" stroke-width="1.5"/>
-                <path d="M11 20H37" stroke="#FFB800" stroke-width="1.5"/>
-                <rect x="15" y="26" width="6" height="4" rx="1" fill="#FFB800"/>
-                <path d="M27 28H33" stroke="#00F5D4" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="project-glow" style="--glow-color: rgba(255,184,0,0.3)"></div>
-          </div>
-          <div class="project-body">
-            <div class="metric-chip">💳 Financial Discrepancy &amp; Gemini AI Diagnostics</div>
-            <h3 class="project-title">PayRecon AI</h3>
-            <p class="project-desc">AI-powered payment reconciliation application comparing gateway transactions with bank settlements. Automatically identifies duplicate charges, rounding errors, and unmatched refunds with Gemini AI explanations.</p>
-            <div class="project-tech">
-              <span>Python</span><span>Streamlit</span><span>Google Gemini</span><span>Pandas</span><span>FinTech</span><span>EDA</span>
-            </div>
-            <div class="project-links">
-              <a href="https://payreco-ai.streamlit.app/" target="_blank" class="project-link-live magnetic-btn" style="--btn-color: #FFB800">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8h5M8 5.5l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Live Demo
-              </a>
-              <a href="https://github.com/Datta-cloud/PayRecon-AI" target="_blank" class="project-link-gh">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 8. Mental Health Prediction -->
-        <div class="project-card glass-card reveal-up tilt-card" data-delay="300" data-category="ml" data-keywords="fastapi scikit-learn pydantic machine learning healthcare prediction mental health python javascript render">
-          <div class="project-badge-group">
-            <span class="project-badge live"><span class="badge-dot-live"></span> Live Demo</span>
-          </div>
-          <div class="project-visual">
-            <div class="project-icon-bg">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <rect width="48" height="48" rx="12" fill="rgba(255,101,132,0.1)"/>
-                <path d="M24 14C20 10 13 13 13 18.5C13 25 24 34 24 34C24 34 35 25 35 18.5C35 13 28 10 24 14Z" stroke="#FF6584" stroke-width="1.5" stroke-linejoin="round"/>
-                <path d="M18 22H21L23 18L26 26L28 22H30" stroke="#00F5D4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="project-glow" style="--glow-color: rgba(255,101,132,0.3)"></div>
-          </div>
-          <div class="project-body">
-            <div class="metric-chip">🏥 FastAPI REST &amp; Real-time Risk Assessment</div>
-            <h3 class="project-title">Mental Health Prediction</h3>
-            <p class="project-desc">AI-powered wellness evaluation system predicting whether an individual may benefit from mental health support. Built with FastAPI REST endpoints, Pydantic data schemas, and real-time ML classification.</p>
-            <div class="project-tech">
-              <span>Python</span><span>FastAPI</span><span>Scikit-learn</span><span>Pydantic</span><span>JavaScript</span><span>HTML/CSS</span>
-            </div>
-            <div class="project-links">
-              <a href="https://mental-health-prediction-system-1.onrender.com/" target="_blank" class="project-link-live magnetic-btn" style="--btn-color: #FF6584">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8h5M8 5.5l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Live Demo
-              </a>
-              <a href="https://github.com/Datta-cloud/mental-health-prediction-system" target="_blank" class="project-link-gh">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 9. Sentiment Analysis Web App -->
-        <div class="project-card glass-card reveal-up tilt-card" data-delay="100" data-category="web" data-keywords="next.js react typescript tailwind css nlp sentiment classification vercel web application text analytics">
-          <div class="project-badge-group">
-            <span class="project-badge live"><span class="badge-dot-live"></span> Live Demo</span>
-          </div>
-          <div class="project-visual">
-            <div class="project-icon-bg">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <rect width="48" height="48" rx="12" fill="rgba(56,189,248,0.1)"/>
-                <path d="M13 15C13 13.8954 13.8954 13 15 13H33C34.1046 13 35 13.8954 35 15V27C35 28.1046 34.1046 29 33 29H20L15 34V29C13.8954 29 13 28.1046 13 27V15Z" stroke="#38BDF8" stroke-width="1.5"/>
-                <circle cx="20" cy="21" r="1.5" fill="#38BDF8"/>
-                <circle cx="28" cy="21" r="1.5" fill="#38BDF8"/>
-                <path d="M20 24.5C21.5 26 26.5 26 28 24.5" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="project-glow" style="--glow-color: rgba(56,189,248,0.3)"></div>
-          </div>
-          <div class="project-body">
-            <div class="metric-chip">📊 Real-Time Multi-Class Tone Classifier</div>
-            <h3 class="project-title">Sentiment Analysis Web App</h3>
-            <p class="project-desc">Full-stack text analysis application delivering real-time sentiment predictions (Positive, Negative, Neutral) with confidence score metrics, keyword NLP preprocessing, and modern Tailwind UI.</p>
-            <div class="project-tech">
-              <span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>NLP</span><span>Vercel</span>
-            </div>
-            <div class="project-links">
-              <a href="https://sentiment-analysis-datta.vercel.app/" target="_blank" class="project-link-live magnetic-btn" style="--btn-color: #38BDF8">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8h5M8 5.5l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Live Demo
-              </a>
-              <a href="https://github.com/Datta-cloud/sentiment-analysis" target="_blank" class="project-link-gh">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 10. Smart Crop Advisor -->
-        <div class="project-card glass-card reveal-up tilt-card" data-delay="200" data-category="ml" data-keywords="groq open-meteo weather multilingual random forest marathi hindi crop prediction flask python">
-          <div class="project-badge-group">
-            <span class="project-badge live"><span class="badge-dot-live"></span> Live Demo</span>
-          </div>
-          <div class="project-visual">
-            <div class="project-icon-bg">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <rect width="48" height="48" rx="12" fill="rgba(34,197,94,0.1)"/>
-                <path d="M24 34V22" stroke="#22C55E" stroke-width="1.5" stroke-linecap="round"/>
-                <path d="M24 22C24 17 29 14 34 14C34 19 31 24 24 24Z" stroke="#22C55E" stroke-width="1.5" stroke-linejoin="round"/>
-                <path d="M24 26C24 22 19 19 14 19C14 24 17 28 24 28Z" stroke="#22C55E" stroke-width="1.5" stroke-linejoin="round"/>
-                <circle cx="34" cy="30" r="3" stroke="#FFB800" stroke-width="1.5"/>
-              </svg>
-            </div>
-            <div class="project-glow" style="--glow-color: rgba(34,197,94,0.3)"></div>
-          </div>
-          <div class="project-body">
-            <div class="metric-chip">🌾 15-Day Weather Forecast &amp; Trilingual LLM Advice</div>
-            <h3 class="project-title">Smart Crop Advisor</h3>
-            <p class="project-desc">Multilingual precision agriculture tool combining Random Forest ML crop classification with 15-day Open-Meteo weather history &amp; forecast, delivering AI advisory in English, Hindi &amp; Marathi via Groq.</p>
-            <div class="project-tech">
-              <span>Python</span><span>Flask</span><span>Random Forest</span><span>Groq API</span><span>Open-Meteo</span><span>NLP</span>
-            </div>
-            <div class="project-links">
-              <a href="https://crop-recommendation-system-js1c.onrender.com/" target="_blank" class="project-link-live magnetic-btn" style="--btn-color: #22C55E">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8h5M8 5.5l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Live Demo
-              </a>
-              <a href="https://github.com/Datta-cloud/crop-recommendation-system" target="_blank" class="project-link-gh">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 11. Study Prep Tool (Agentic AI) -->
-        <div class="project-card glass-card reveal-up tilt-card" data-delay="300" data-category="genai" data-keywords="langgraph agentic ai multi-agent chromadb gemini education supervisor tutoring capstone rag python">
-          <div class="project-badge-group">
-            <span class="project-badge capstone">🎓 Final Year Capstone</span>
-          </div>
-          <div class="project-visual">
-            <div class="project-icon-bg">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <rect width="48" height="48" rx="12" fill="rgba(168,85,247,0.1)"/>
-                <path d="M24 12L38 19L24 26L10 19L24 12Z" stroke="#A855F7" stroke-width="1.5" stroke-linejoin="round"/>
-                <path d="M14 21.5V30C14 32.5 18.5 35 24 35C29.5 35 34 32.5 34 30V21.5" stroke="#A855F7" stroke-width="1.5"/>
-                <path d="M38 19V28" stroke="#00F5D4" stroke-width="1.5" stroke-linecap="round"/>
-                <circle cx="38" cy="29" r="1.5" fill="#00F5D4"/>
-              </svg>
-            </div>
-            <div class="project-glow" style="--glow-color: rgba(168,85,247,0.3)"></div>
-          </div>
-          <div class="project-body">
-            <div class="metric-chip">🤖 LangGraph Multi-Agent Autonomous Supervisor</div>
-            <h3 class="project-title">Study Prep Tool &mdash; Agentic AI</h3>
-            <p class="project-desc">Autonomous multi-agent educational platform orchestrated with LangGraph. Converts lecture videos into structured textbook notes, provides pedagogical code tutoring with progressive hints, and conducts AI mock interviews.</p>
-            <div class="project-tech">
-              <span>Python</span><span>LangGraph</span><span>Streamlit</span><span>Multi-Agent</span><span>ChromaDB</span><span>Gemini AI</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Datta-cloud" target="_blank" class="project-link-live magnetic-btn" style="--btn-color: #A855F7">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 8h5M8 5.5l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Capstone Project
-              </a>
-              <a href="https://github.com/Datta-cloud" target="_blank" class="project-link-gh">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="experience section" id="experience">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">04 / Journey</span>
-        <h2 class="section-title">Career &amp; Academic <span class="gradient-text">Timeline</span></h2>
-        <p class="section-subtitle">Track record of technical innovation, academic excellence, and production deployments.</p>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-item reveal-up">
-          <div class="timeline-dot milestone-active">
-            <span class="dot-pulse"></span>
-          </div>
-          <div class="timeline-content glass-card">
-            <div class="timeline-top">
-              <span class="timeline-badge current">2025 – Present</span>
-              <span class="timeline-status-pill">🚀 Active Innovation</span>
-            </div>
-            <h3 class="timeline-role">Autonomous Agentic AI &amp; Production Engineering</h3>
-            <div class="timeline-org">Lead Capstone Architect &amp; Open Source AI Developer &middot; Pune, India</div>
-            <ul class="timeline-bullets">
-              <li>Architecting <strong>Study Prep Tool (Cadastra)</strong>: An enterprise agentic learning ecosystem orchestrated with <strong>LangGraph</strong>, <strong>ChromaDB</strong>, and <strong>Google Gemini</strong> for automated video lecture summarization and adaptive doubt-solving.</li>
-              <li>Engineered and deployed 10+ end-to-end applications across <strong>Streamlit Cloud</strong>, <strong>Render</strong>, and <strong>Vercel</strong>, including PayRecon AI (FinTech reconciliation) and DocuMind AI RAG (MMR-based book Q&amp;A).</li>
-              <li>Integrated state-of-the-art LLM architectures (Groq LLaMA 3.1, Gemini Flash) with custom prompt pipelines and real-time inference streaming.</li>
-            </ul>
-            <div class="timeline-tags">
-              <span>LangGraph</span><span>Agentic AI</span><span>RAG &amp; ChromaDB</span><span>FastAPI</span><span>Streamlit</span><span>Groq LLM</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal-up" data-delay="100">
-          <div class="timeline-dot">
-            <span class="dot-inner"></span>
-          </div>
-          <div class="timeline-content glass-card">
-            <div class="timeline-top">
-              <span class="timeline-badge">2022 – 2026</span>
-              <span class="timeline-status-pill success">🎓 9.0 CGPA &middot; Top Tier</span>
-            </div>
-            <h3 class="timeline-role">B.Tech in Artificial Intelligence &amp; Data Science</h3>
-            <div class="timeline-org">Vishwakarma Institute of Information Technology (VIIT), Pune</div>
-            <ul class="timeline-bullets">
-              <li>Maintaining a stellar <strong>9.0 / 10.0 CGPA</strong> across rigorous coursework in Machine Learning, Deep Learning (CNNs), NLP, Data Structures &amp; Algorithms, and Operating Systems.</li>
-              <li>Completed intensive <strong>Artificial Intelligence Bootcamp</strong> organized jointly by <strong>C-DAC Pune</strong> and VIIT Pune.</li>
-              <li>Trained high-accuracy predictive ML models (99.3% accuracy Random Forest Crop Classifier) and designed full-stack web architectures using React, Flask, and REST APIs.</li>
-            </ul>
-            <div class="timeline-tags">
-              <span>VIIT Pune</span><span>9.0 CGPA</span><span>Machine Learning</span><span>Deep Learning</span><span>DSA</span><span>DBMS &amp; SQL</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal-up" data-delay="200">
-          <div class="timeline-dot">
-            <span class="dot-inner"></span>
-          </div>
-          <div class="timeline-content glass-card">
-            <div class="timeline-top">
-              <span class="timeline-badge">2020 – 2022</span>
-              <span class="timeline-status-pill">🔬 Higher Secondary</span>
-            </div>
-            <h3 class="timeline-role">Higher Secondary Certificate (HSC) &mdash; Science</h3>
-            <div class="timeline-org">Shri Tilok Jain Higher Secondary Vidyalaya, Pathardi</div>
-            <ul class="timeline-bullets">
-              <li>Completed Higher Secondary with <strong>75.86%</strong>, specializing in Physics, Chemistry, Mathematics, and Computer Science.</li>
-              <li>Built strong mathematical fundamentals in calculus, linear algebra, statistics, and discrete probability.</li>
-            </ul>
-            <div class="timeline-tags">
-              <span>HSC Science</span><span>Calculus</span><span>Linear Algebra</span><span>Statistics</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item reveal-up" data-delay="300">
-          <div class="timeline-dot">
-            <span class="dot-inner"></span>
-          </div>
-          <div class="timeline-content glass-card">
-            <div class="timeline-top">
-              <span class="timeline-badge">2019 – 2020</span>
-              <span class="timeline-status-pill distinction">🏆 95.8% &middot; Distinction</span>
-            </div>
-            <h3 class="timeline-role">Secondary School Certificate (SSC)</h3>
-            <div class="timeline-org">Shri Vivekanand Vidya Mandir, Pathardi</div>
-            <ul class="timeline-bullets">
-              <li>Secured an outstanding <strong>95.80%</strong> with top academic merit ranking across the region.</li>
-              <li>Recognized with institutional excellence awards for mathematics and science achievements.</li>
-            </ul>
-            <div class="timeline-tags">
-              <span>95.8% Distinction</span><span>Academic Merit</span><span>School Top Ranker</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="certifications section" id="certifications">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">05 / Credentials</span>
-        <h2 class="section-title">Certifications &amp; <span class="gradient-text">Learning</span></h2>
-      </div>
-      <div class="cert-grid">
-        <div class="cert-card glass-card reveal-up">
-          <div class="cert-icon">🤖</div>
-          <div class="cert-body">
-            <h4>Machine Learning with Python</h4>
-            <p>IBM (Coursera) — Core ML algorithms and model training fundamentals</p>
-            <div class="cert-badge">Completed</div>
-          </div>
-        </div>
-        <div class="cert-card glass-card reveal-up" data-delay="100">
-          <div class="cert-icon">🧠</div>
-          <div class="cert-body">
-            <h4>Deep Learning Specialization</h4>
-            <p>Coursera — Neural networks, CNNs, RNNs, and optimization techniques</p>
-            <div class="cert-badge">Completed</div>
-          </div>
-        </div>
-        <div class="cert-card glass-card reveal-up" data-delay="200">
-          <div class="cert-icon">🎓</div>
-          <div class="cert-body">
-            <h4>Artificial Intelligence Bootcamp</h4>
-            <p>C-DAC Pune & VIIT Pune — Comprehensive AI training program</p>
-            <div class="cert-badge">Completed</div>
-          </div>
-        </div>
-        <div class="cert-card glass-card reveal-up" data-delay="300">
-          <div class="cert-icon">💡</div>
-          <div class="cert-body">
-            <h4>AI Tools & ChatGPT Workshop</h4>
-            <p>be10x — Modern AI tools and practical LLM applications</p>
-            <div class="cert-badge">Completed</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact section" id="contact">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">06 / Contact</span>
-        <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
-        <p class="section-subtitle">Open to internships, placements, and AI collaboration opportunities.</p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-info reveal-left">
-          <div class="contact-social">
-            <a href="https://github.com/Datta-cloud" target="_blank" class="social-link glass-card magnetic-btn">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-              <div>
-                <div class="social-platform">GitHub</div>
-                <div class="social-handle">@Datta-cloud</div>
-              </div>
-            </a>
-            <a href="https://linkedin.com/in/dattatray" target="_blank" class="social-link glass-card magnetic-btn">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              <div>
-                <div class="social-platform">LinkedIn</div>
-                <div class="social-handle">Dattatray Hadke</div>
-              </div>
-            </a>
-          </div>
-
-          <div class="contact-quote glass-card">
-            <div class="quote-mark">"</div>
-            <p>Building intelligent systems that solve real problems — that's the mission.</p>
-          </div>
-        </div>
-
-        <div class="contact-form-wrap reveal-right">
-          <form class="contact-form glass-card" id="contactForm" novalidate>
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
-              <div class="input-line"></div>
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email" />
-              <div class="input-line"></div>
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Tell me about the opportunity..." rows="5" required></textarea>
-              <div class="input-line"></div>
-            </div>
-            <button type="submit" class="btn-primary full magnetic-btn">
-              <span id="submitText">Send Message</span>
-              <svg id="submitIcon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M10 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <div class="btn-glow"></div>
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="footer-glow"></div>
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-logo">
-          <span class="logo-bracket">[</span>DH<span class="logo-bracket">]</span>
-        </div>
-        <p class="footer-quote">Building intelligent systems one project at a time.</p>
-        <div class="footer-links">
-          <a href="https://github.com/Datta-cloud" target="_blank">GitHub</a>
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <div class="footer-copy">
-          <span>© 2026 Dattatray Hadke. Crafted with precision.</span>
-        </div>
-      </div>
-    </div>
-
-    <button class="back-to-top" id="backToTop" aria-label="Back to top">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M8 12V4M4 8l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </footer>
-
-  <script src="script.js"></script>
+</main>
+<footer class="wrap"><span>© <span id="year">2026</span> Dattatray Hadke</span><a href="#home">Back to top <svg class="up"><use href="#arrow"/></svg></a></footer>
+<dialog aria-labelledby="project-title"><button class="icon close" aria-label="Close project details" autofocus><svg><use href="#x"/></svg></button><div class="details"></div></dialog>
 </body>
 </html>
