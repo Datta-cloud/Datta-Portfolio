@@ -19,7 +19,12 @@
   {"@context":"https://schema.org","@type":"Person","name":"Dattatray Hadke","url":"https://datta-portfolio-tau.vercel.app/","sameAs":["https://github.com/Datta-cloud","https://www.linkedin.com/in/dattatrayhadke/","https://leetcode.com/u/DattaHadke/"],"knowsAbout":["Machine learning","Generative AI","Python","Backend development"]}
   </script>
   <link rel="stylesheet" href="style.css">
-  <script>try { if(localStorage.getItem('dhTheme')==='light') document.documentElement.dataset.theme='light' } catch {}</script>
+  <script>
+    try {
+      const choice = localStorage.getItem('dhTheme');
+      if (['dark','light','mono'].includes(choice)) document.documentElement.dataset.theme = choice;
+    } catch {}
+  </script>
   <script src="script.js" defer></script>
   <script src="liquid.js" defer></script>
 </head>
@@ -28,6 +33,7 @@
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
   <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="mono" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/></symbol>
   <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13.6A9 9 0 0 1 10.4 3.2 9 9 0 1 0 20.8 13.6Z"/></symbol>
   <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
@@ -66,8 +72,21 @@
       <a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#about">About</a>
     </nav>
     <div class="tools">
-      <button class="icon glass lens theme" aria-label="Toggle light theme"><svg><use href="#sun"/></svg></button>
-      <a class="glass lens talk" href="#contact">Let’s talk <svg><use href="#external"/></svg></a>
+      <a class="glass lens talk" href="#contact" aria-label="Let’s talk"><span>Let’s talk</span> <svg class="wide" aria-hidden="true"><use href="#external"/></svg><svg class="compact" aria-hidden="true"><use href="#chat"/></svg></a>
+      <div class="themes glass lens" role="radiogroup" aria-label="Colour theme">
+        <label title="Dark blue">
+          <input type="radio" name="theme" value="dark" aria-label="Dark blue" checked>
+          <svg aria-hidden="true"><use href="#moon"/></svg>
+        </label>
+        <label title="Light blue">
+          <input type="radio" name="theme" value="light" aria-label="Light blue">
+          <svg aria-hidden="true"><use href="#sun"/></svg>
+        </label>
+        <label title="Black and white">
+          <input type="radio" name="theme" value="mono" aria-label="Black and white">
+          <svg aria-hidden="true"><use href="#mono"/></svg>
+        </label>
+      </div>
       <button class="icon menu glass" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
     </div>
   </div>

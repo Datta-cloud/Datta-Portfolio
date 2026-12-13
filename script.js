@@ -2,19 +2,24 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const svg = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
 const root = document.documentElement;
-const theme = $('.theme');
-function syncTheme() {
-  const light = root.dataset.theme === 'light';
-  theme.innerHTML = svg(light ? 'moon' : 'sun');
-  theme.setAttribute('aria-pressed', light);
-  $('meta[name=theme-color]').content = light ? '#d3eeff' : '#051840';
+const themes = $('.themes');
+const themeColours = { dark: '#051840', light: '#d3eeff', mono: '#090909' };
+function applyTheme(choice) {
+  root.dataset.theme = choice;
+  themes.querySelector('input[value="' + choice + '"]').checked = true;
+  $('meta[name=theme-color]').content = themeColours[choice];
 }
-syncTheme();
-theme.onclick = () => {
-  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-  try { localStorage.setItem('dhTheme', root.dataset.theme); } catch {}
-  syncTheme();
-};
+applyTheme(root.dataset.theme || 'dark');
+themes.addEventListener('change', event => {
+  const choice = event.target.value;
+  applyTheme(choice);
+  try { localStorage.setItem('dhTheme', choice); } catch {}
+});
+window.addEventListener('storage', event => {
+  if (event.key === 'dhTheme') {
+    applyTheme(Object.hasOwn(themeColours, event.newValue) ? event.newValue : 'dark');
+  }
+});
 
 const menu = $('.menu');
 const nav = $('#nav');
