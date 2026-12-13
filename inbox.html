@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Private inbox · Dattatray Hadke</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/assets/mark.svg">
+  <script src="/inbox.js" defer></script>
+</head>
+<body>
+  <main class="owner">
+    <div class="heading return">
+      <a href="/"><b class="brand">DH<span>.</span></b>Back to portfolio</a>
+      <button class="btn glass" id="logout" hidden>Sign out</button>
+    </div>
+    <form class="glass sign-in" method="post" action="/api/inbox" hidden>
+      <h1>Private inbox</h1>
+      <p>Sign in to read messages sent through your portfolio.</p>
+      <label>Inbox password<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+      <div class="feedback" role="status"></div>
+      <button class="btn primary">Sign in</button>
+    </form>
+    <section hidden>
+      <div class="heading"><h1>Messages</h1><button class="btn glass" id="refresh">Refresh</button></div>
+      <div class="mail-list"></div>
+      <button class="btn glass" id="older" hidden>Load older messages</button>
+    </section>
+    <div id="notice" class="feedback" role="status">Checking your session…</div>
+    <noscript>Enable JavaScript to open the inbox.</noscript>
+  </main>
+</body>
+</html>

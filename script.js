@@ -256,3 +256,40 @@ dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
 window.addEventListener('hashchange', openProject);
 openProject();
 highlight();
+
+const messageForm = $('#message-form');
+messageForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = $('button', messageForm);
+  if (button.disabled) return;
+  const feedback = $('.feedback', messageForm);
+  const values = Object.fromEntries(new FormData(messageForm));
+  if (!values.name.trim() || !values.message.trim()) {
+    feedback.textContent = 'Enter your name and message.';
+    return;
+  }
+  feedback.textContent = '';
+  button.disabled = true;
+  $('span', button).textContent = 'Sending…';
+  const fields = $$('input,textarea', messageForm);
+  fields.forEach(field => field.readOnly = true);
+  try {
+    const response = await fetch(messageForm.action, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(values), signal: AbortSignal.timeout(20000)
+    });
+    const result = await response.json();
+    if (response.status === 201 && result.saved) {
+      messageForm.reset();
+      feedback.textContent = 'Message sent. Thanks for reaching out!';
+    } else {
+      feedback.textContent = result.error || 'Please try again or contact me on LinkedIn.';
+    }
+  } catch {
+    feedback.textContent = 'Delivery couldn’t be confirmed. Please try again or contact me on LinkedIn.';
+  } finally {
+    fields.forEach(field => field.readOnly = false);
+    button.disabled = false;
+    $('span', button).textContent = 'Send message';
+  }
+});

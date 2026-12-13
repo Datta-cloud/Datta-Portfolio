@@ -198,13 +198,28 @@
   </section>
   <section id="contact" class="wrap">
     <div class="glass contact">
-      <h2>Let’s talk<span>.</span></h2>
-      <p>Have a role or project in mind? Message me on LinkedIn.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://www.linkedin.com/in/dattatrayhadke/" target="_blank" rel="noopener"><svg><use href="#linkedin"/></svg> LinkedIn</a>
-        <a class="btn glass" href="https://github.com/Datta-cloud" target="_blank" rel="noopener"><svg><use href="#gh"/></svg> GitHub</a>
+      <div class="contact-intro">
+        <h2>Let’s talk<span>.</span></h2>
+        <p>Have a role, a project or a question in mind? Send me a message here.</p>
+        <div class="actions">
+          <a class="btn glass" href="https://www.linkedin.com/in/dattatrayhadke/" target="_blank" rel="noopener"><svg><use href="#linkedin"/></svg> LinkedIn</a>
+          <a class="btn glass" href="https://github.com/Datta-cloud" target="_blank" rel="noopener"><svg><use href="#gh"/></svg> GitHub</a>
+        </div>
+        <div class="time"><svg><use href="#clock"/></svg>Pune, India <span>·</span> <time></time></div>
       </div>
-      <div class="time"><svg><use href="#clock"/></svg>Pune, India <span>·</span> <time></time></div>
+      <form class="message-form" id="message-form" method="post" action="/api/contact">
+        <div class="send-fields">
+          <label>Your name<input name="name" autocomplete="name" maxlength="80" placeholder="Full name" required></label>
+          <label>Email address<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
+        </div>
+        <label>Message<textarea name="message" rows="5" maxlength="2500" placeholder="What would you like to discuss?" required></textarea></label>
+        <label class="sr" aria-hidden="true">Leave empty<input name="website" autocomplete="off" tabindex="-1"></label>
+        <small>Your message goes to my private inbox. I’ll use your email to reply.</small>
+        <button class="btn primary" type="submit"><span>Send message</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 9 15m13-13-8 20-5-7-7-5Z"/></svg>
+        </button>
+        <div class="feedback" role="status" aria-live="polite"></div>
+      </form>
     </div>
   </section>
 </main>
