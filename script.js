@@ -522,7 +522,7 @@ const GALLERY_ITEMS = [
   { src: 'assets/gallery-crop.jpg', title: 'Crop Recommendation & Weather Advisory', caption: '99.32% accuracy Random Forest classifier paired with live 15-day weather forecasts and bilingual Sheti Mitra.', href: '#project/crop-recommendation-system' },
   { src: 'assets/gallery-campusgig.jpg', title: 'CampusGig AI Workspace', caption: 'Student freelance platform with AI project scoping, milestone tracking, and real-time mentor messaging.', href: '#project/campusgig' },
   { src: 'assets/planet-preview.jpg', title: '3D Interactive Low-Poly World', caption: 'Custom WebGL & Canvas rendering experiments exploring procedural terrain and atmospheric lighting.', href: '#project/Datta-Portfolio' },
-  { src: 'assets/datta-portrait.jpg', title: 'Sahyadri Fort Trekking', caption: 'Weekend fort treks across Maharashtra’s Western Ghats away from code and model training.', href: '#about' },
+  { src: 'assets/preview.jpg', title: 'Liquid Glass Hero Concept', caption: 'Minimalist glass sphere hero study crafted for the portfolio design exploration.', href: '#project/Datta-Portfolio' },
   { src: 'assets/tide.webp', title: 'Liquid Glass Visual Design', caption: 'Experimental dark twilight glassmorphism and translucent shader-inspired portfolio study.', href: '#project/Datta-Portfolio' },
 ];
 
