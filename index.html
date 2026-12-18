@@ -7,18 +7,18 @@
   <meta name="description" content="Explore Dattatray Hadke’s work in applied machine learning, generative AI and Python APIs. Final-year AI and Data Science student at VIIT Pune.">
   <meta property="og:title" content="Dattatray Hadke — AI &amp; Data Science">
   <meta property="og:description" content="Selected projects, source code and résumé. Based in Pune, India.">
-  <meta property="og:image" content="https://datta-portfolio-tau.vercel.app/assets/preview.jpg">
+  <meta property="og:image" content="https://datta-portfolio-tau.vercel.app/assets/planet-preview.jpg">
   <meta property="og:url" content="https://datta-portfolio-tau.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://datta-portfolio-tau.vercel.app/">
   <link rel="icon" href="assets/mark.svg">
-  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/tide.webp" fetchpriority="high">
-  <meta name="theme-color" content="#051840">
+  <link rel="preload" href="assets/sora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/plusjakartasans.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#211834">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Dattatray Hadke","url":"https://datta-portfolio-tau.vercel.app/","sameAs":["https://github.com/Datta-cloud","https://www.linkedin.com/in/dattatrayhadke/","https://leetcode.com/u/DattaHadke/"],"knowsAbout":["Machine learning","Generative AI","Python","Backend development"]}
   </script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
   <script>
     try {
       const choice = localStorage.getItem('dhTheme');
@@ -26,9 +26,9 @@
     } catch {}
   </script>
   <script src="script.js" defer></script>
-  <script src="liquid.js" defer></script>
+  <script src="planet.js" defer></script>
 </head>
-<body id="home">
+<body>
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
   <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -63,23 +63,63 @@
   <symbol id="clock" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l3 2"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol>
   <symbol id="branch" viewBox="0 0 24 24"><path d="M6 3v12a5 5 0 0 1 5-5h2a5 5 0 0 0 5-5M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v5h5m-7 4v7m-3-3 3 3 3-3"/></symbol>
+  <symbol id="planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="12" ry="3" transform="rotate(-33 12 12)"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+  <symbol id="lantern" viewBox="0 0 24 24"><path d="M7 3q5-2 10 0l2 6-3 10H8L5 9ZM8 19q4-2 8 0M10 22h4M12 9l2 4-2 2-2-2Z"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></symbol>
+  <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M8 6V3h8v3M2 11q10 6 20 0m-10 1v4"/></symbol>
+  <symbol id="gem" viewBox="0 0 24 24"><path d="M3 8l5-5h8l5 5-9 13zm0 0h18M9 3 7 8l5 13 5-13-2-5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 2 8"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M11 4 6 9H3v6h3l5 5ZM15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+  <symbol id="silent" viewBox="0 0 24 24"><path d="M11 4 6 9H3v6h3l5 5ZM16 9l6 6m0-6-6 6"/></symbol>
 </svg>
-<a href="#projects" class="skip">Skip to projects</a>
 <header>
-  <div class="wrap topbar">
-    <a href="#home" aria-label="Dattatray Hadke home" class="brand">DH<span>.</span></a>
-    <nav class="glass lens" aria-label="Main" id="nav">
-      <a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#about">About</a>
+  <a class="pill resume" href="Dattatray_Hadke_Resume.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#file"/></svg>Résumé</a>
+  <a class="pill contact-link" href="#contact" data-section="contact"><svg aria-hidden="true"><use href="#mail"/></svg>Contact</a>
+</header>
+<div id="world" hidden>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="haze"></div>
+  <div id="fireflies" aria-hidden="true"></div>
+  <div class="heading">
+    <h1>Dattatray Hadke</h1>
+    <p>AI &amp; Data Science <span>✦</span> VIIT Pune</p>
+  </div>
+  <div id="stage" tabindex="0" role="group" aria-label="Interactive planet. Use the arrow keys to rotate and plus or minus to zoom.">
+    <canvas id="globe" aria-hidden="true"></canvas>
+  </div>
+  <canvas id="lights" aria-hidden="true"></canvas>
+  <nav id="pins" aria-label="Planet landmarks"></nav>
+  <div class="guide">
+    <p>Drag to rotate <span>·</span> Choose a landmark</p>
+    <div class="zoom">
+      <button class="round" id="out" aria-label="Zoom out" title="Zoom out"><svg><use href="#minus"/></svg></button>
+      <button class="round" id="reset" aria-label="Reset planet view" title="Reset view"><svg><use href="#reset-icon"/></svg></button>
+      <button class="round" id="in" aria-label="Zoom in" title="Zoom in"><svg><use href="#plus"/></svg></button>
+    </div>
+  </div>
+  <div class="reader-controls">
+    <a class="round close-panel" href="#home" aria-label="Back to planet"><svg><use href="#x"/></svg></a>
+    <main id="reader" hidden></main>
+    <nav class="paging" aria-label="Section navigation">
+      <a id="previous"></a><a id="next"></a>
     </nav>
-    <div class="tools">
-      <a class="glass lens talk" href="#contact" aria-label="Let’s talk"><span>Let’s talk</span> <svg class="wide" aria-hidden="true"><use href="#external"/></svg><svg class="compact" aria-hidden="true"><use href="#chat"/></svg></a>
-      <div class="themes glass lens" role="radiogroup" aria-label="Colour theme">
-        <label title="Dark blue">
-          <input type="radio" name="theme" value="dark" aria-label="Dark blue" checked>
+  </div>
+  <div id="crystal-pins"></div>
+  <div class="corner">
+    <a class="pill text-link-mode" href="#/text"><svg aria-hidden="true"><use href="#list"/></svg>Text view</a>
+    <div class="themes glass lens" role="radiogroup" aria-label="Colour theme">
+        <label title="Twilight">
+          <input type="radio" name="theme" value="dark" aria-label="Twilight" checked>
           <svg aria-hidden="true"><use href="#moon"/></svg>
         </label>
-        <label title="Light blue">
-          <input type="radio" name="theme" value="light" aria-label="Light blue">
+        <label title="Daylight">
+          <input type="radio" name="theme" value="light" aria-label="Daylight">
           <svg aria-hidden="true"><use href="#sun"/></svg>
         </label>
         <label title="Black and white">
@@ -87,45 +127,49 @@
           <svg aria-hidden="true"><use href="#mono"/></svg>
         </label>
       </div>
-      <button class="icon menu glass" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
-    </div>
   </div>
-</header>
-<main>
-  <div class="hero">
-    <div class="ocean" aria-hidden="true">
-      <img src="assets/tide.webp" width="1672" height="941" alt="" fetchpriority="high">
-      <canvas id="surface"></canvas>
-    </div>
-    <div class="wrap intro">
-      <div class="status"><i></i>Open to opportunities</div>
-      <h1>Dattatray <span>Hadke<span class="dot">.</span></span></h1>
-      <p class="role">AI &amp; Data Science Engineer</p>
-      <p class="summary">I build Python APIs and AI tools for document search, crop recommendations and payment reconciliation.</p>
-      <div class="actions">
-        <a class="btn primary" href="#projects">View projects <svg class="down"><use href="#arrow"/></svg></a>
-        <a class="btn glass lens" href="Dattatray_Hadke_Resume.pdf" download><svg><use href="#download"/></svg> Résumé</a>
-      </div>
-      <div class="profiles">
-        <a class="glass lens icon" href="https://github.com/Datta-cloud" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#gh"/></svg></a>
-        <a class="glass lens icon" href="https://www.linkedin.com/in/dattatrayhadke/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a>
-        <a class="glass lens icon" href="https://leetcode.com/u/DattaHadke/" target="_blank" rel="noopener" aria-label="LeetCode"><svg><use href="#leetcode"/></svg></a>
-        <span><svg><use href="#pin"/></svg>Pune, India</span>
-      </div>
-    </div>
-    <div class="wrap metrics glass lens">
-      <a href="#projects"><svg><use href="#folder"/></svg><span><strong>11</strong>GitHub projects</span></a>
-      <a href="https://leetcode.com/u/DattaHadke/" rel="noopener" target="_blank"><svg><use href="#code"/></svg><span><strong>200+</strong>LeetCode problems</span></a>
-      <a href="#journey"><svg><use href="#cap"/></svg><span><strong>9.00</strong>CGPA at VIIT Pune</span></a>
-      <a href="#training"><svg><use href="#award"/></svg><span><strong>4</strong>Courses &amp; workshops</span></a>
-    </div>
+</div>
+<noscript><style>.filter,.print,.to-planet,.message-form,.lantern{display:none!important}</style></noscript>
+
+<main id="book">
+  <div class="paper intro">
+    <h1>Dattatray Hadke</h1>
+    <p>AI &amp; Data Science student at VIIT Pune. I build machine learning tools and Python APIs.</p>
+    <div class="social"><a href="#/text/contact">Message me</a><a href="https://www.linkedin.com/in/dattatrayhadke/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Datta-cloud" target="_blank" rel="noopener">GitHub</a><a href="https://leetcode.com/u/DattaHadke/" target="_blank" rel="noopener">LeetCode</a><a href="Dattatray_Hadke_Resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
+    <div class="actions"><button class="pill print" type="button">Print</button><a class="pill to-planet" href="#home"><svg aria-hidden="true"><use href="#planet"/></svg> Explore planet</a></div>
   </div>
-  <section id="projects" class="wrap">
-    <div class="heading">
-      <h2>Projects<span>.</span></h2>
-      <a href="https://github.com/Datta-cloud?tab=repositories" class="text-link" target="_blank" rel="noopener"><svg><use href="#gh"/></svg>GitHub <svg><use href="#external"/></svg></a>
-    </div>
-    <div class="filter">
+  <nav class="paper contents" aria-label="Contents">
+    <h2>Contents</h2>
+    <div class="social"><a href="#/text/about">About me</a><a href="#/text/education">Education</a><a href="#/text/experience">Experience</a><a href="#/text/projects">Projects</a><a href="#/text/skills">Skills</a><a href="#/text/achievements">Achievements</a><a href="#/text/gallery">Gallery</a><a href="#/text/contact">Contact</a></div>
+  </nav>
+  <div class="paper chapters">
+    <section id="about" aria-labelledby="title-about" tabindex="-1" data-icon="person">
+      <h2 id="title-about">About me</h2>
+      <p>I’m Datta, a final-year AI &amp; Data Science student at VIIT Pune. I grew up in Pathardi, Maharashtra.</p>
+    <p>I like building tools people can check for themselves. In <a href="#project/DocuMind-AI-RAG-">DocuMind</a>, you can jump to the page behind each answer. My <a href="#project/crop-recommendation-system">crop advisor</a> shows how local weather changes the model’s top three picks.</p>
+    <p>I’m looking for internships and graduate roles in machine learning, generative AI and backend engineering.</p>
+    <h3>Away from my laptop</h3>
+    <p>I trek to forts in the Sahyadris, follow Chennai Super Kings and listen to Arijit Singh.</p>
+    <div class="social"><a href="https://www.linkedin.com/in/dattatrayhadke/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Datta-cloud" target="_blank" rel="noopener">GitHub</a><a href="https://leetcode.com/u/DattaHadke/" target="_blank" rel="noopener">LeetCode</a></div>
+    </section>
+    <section id="education" aria-labelledby="title-education" tabindex="-1" data-icon="cap">
+      <h2 id="title-education">Education</h2>
+      <ol class="timeline">
+          <li><small>2023 – 2027 · Pune</small><h4>B.Tech in Artificial Intelligence &amp; Data Science</h4><p>Vishwakarma Institute of Information Technology</p><b>9.00 CGPA</b></li>
+          <li><small>Higher secondary · Pathardi</small><h4>Science, HSC</h4><p>Shri Tilok Jain Higher Secondary Vidyalaya</p><b>75.86%</b></li>
+          <li><small>Secondary · Pathardi</small><h4>SSC</h4><p>Shri Vivekanand Vidya Mandir</p><b>95.80%</b></li>
+        </ol>
+    </section>
+    <section id="experience" aria-labelledby="title-experience" tabindex="-1" data-icon="case">
+      <h2 id="title-experience">Experience</h2>
+      <article><small>March 2025 · VIIT Pune</small>
+      <h3>Gandharva</h3><p>I worked on sponsorship and stage management for our college festival, from the theme reveal to the main event.</p></article>
+    <article><small>2024 · AI &amp; Data Science</small>
+      <h3>Perception</h3><p>I helped the department’s social media team cover our student event.</p></article>
+    </section>
+    <section id="projects" aria-labelledby="title-projects" tabindex="-1" data-icon="folder">
+      <h2 id="title-projects">Projects</h2>
+      <div class="filter">
       <div class="categories glass" role="group" aria-label="Project categories"></div>
       <label class="search glass"><svg><use href="#search"/></svg><input type="search" placeholder="Search projects or tools" aria-label="Search projects or tools"></label>
     </div>
@@ -134,10 +178,12 @@
     <div id="featured" class="grid"></div>
     <div id="archive"></div>
     <noscript><a href="https://github.com/Datta-cloud?tab=repositories">Browse all projects on GitHub</a></noscript>
-  </section>
-  <section id="skills" class="wrap">
-    <h2>Technical skills<span>.</span></h2>
-    <div class="skills glass">
+  
+    <div class="social"><a href="https://github.com/Datta-cloud?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    </section>
+    <section id="skills" aria-labelledby="title-skills" tabindex="-1" data-icon="gem">
+      <h2 id="title-skills">Skills</h2>
+      <div class="skills">
       <article>
         <h3><svg><use href="#spark"/></svg>AI &amp; machine learning</h3>
         <p>Scikit-learn, TensorFlow, CNNs, NLP, LangChain, LangGraph, Gemini, RAG and prompt engineering</p>
@@ -159,55 +205,30 @@
         <a class="text-link" href="#project/campusgig">Inside the CampusGig workspace <svg><use href="#arrow"/></svg></a>
       </article>
     </div>
-  </section>
-  <section id="journey" class="wrap">
-    <h2>My journey<span>.</span></h2>
-    <div class="journey">
-      <div>
-        <h3>Education</h3>
-        <ol class="timeline">
-          <li><small>2023 – 2027 · Pune</small><h4>B.Tech in Artificial Intelligence &amp; Data Science</h4><p>Vishwakarma Institute of Information Technology</p><b>9.00 CGPA</b></li>
-          <li><small>Higher secondary · Pathardi</small><h4>Science, HSC</h4><p>Shri Tilok Jain Higher Secondary Vidyalaya</p><b>75.86%</b></li>
-          <li><small>Secondary · Pathardi</small><h4>SSC</h4><p>Shri Vivekanand Vidya Mandir</p><b>95.80%</b></li>
-        </ol>
-      </div>
-      <div id="training">
-        <h3>Certifications &amp; training</h3>
-        <ul class="glass">
+    </section>
+    <section id="achievements" aria-labelledby="title-achievements" tabindex="-1" data-icon="award">
+      <h2 id="title-achievements">Achievements</h2>
+      <article><h3>200+ problems solved</h3><p>I practise data structures and algorithms on <a href="https://leetcode.com/u/DattaHadke/" target="_blank" rel="noopener">LeetCode</a>.</p></article>
+    <article id="training"><h3>Certifications &amp; training</h3><ul class="training">
           <li><svg><use href="#award"/></svg><div><h4>Machine Learning with Python</h4><p>IBM · Coursera</p></div></li>
           <li><svg><use href="#award"/></svg><div><h4>Deep Learning Specialization</h4><p>Coursera</p></div></li>
           <li><svg><use href="#cap"/></svg><div><h4>Artificial Intelligence Bootcamp</h4><p>C-DAC Pune &amp; VIIT · September 2024</p></div></li>
           <li><svg><use href="#cap"/></svg><div><h4>AI Tools &amp; ChatGPT Workshop</h4><p>be10x</p></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-  <section class="wrap bio" id="about">
-    <div>
-      <h2>About me<span>.</span></h2>
-      <p>I’m Datta, a final-year AI &amp; Data Science student at VIIT Pune. I’m from Pathardi, Maharashtra.</p>
-      <p>I like building tools people can check for themselves. In DocuMind, you can check the page citation behind each answer. In my crop advisor, you can compare the model’s first picks with the weather-adjusted shortlist.</p>
-      <p>Away from my laptop, I trek to forts in the Sahyadris, follow cricket and listen to Arijit Singh.</p>
-    </div>
-    <aside class="glass">
-      <div class="status"><i></i>Open to opportunities</div>
-      <h3>What I’m looking for</h3>
-      <p>Internships and graduate roles in machine learning, generative AI and backend engineering.</p>
-      <a class="text-link" href="Dattatray_Hadke_Resume.pdf" download><svg><use href="#download"/></svg>Download résumé</a>
-    </aside>
-  </section>
-  <section id="contact" class="wrap">
-    <div class="glass contact">
-      <div class="contact-intro">
-        <h2>Let’s talk<span>.</span></h2>
-        <p>Have a role, a project or a question in mind? Send me a message here.</p>
-        <div class="actions">
-          <a class="btn glass" href="https://www.linkedin.com/in/dattatrayhadke/" target="_blank" rel="noopener"><svg><use href="#linkedin"/></svg> LinkedIn</a>
-          <a class="btn glass" href="https://github.com/Datta-cloud" target="_blank" rel="noopener"><svg><use href="#gh"/></svg> GitHub</a>
-        </div>
-        <div class="time"><svg><use href="#clock"/></svg>Pune, India <span>·</span> <time></time></div>
-      </div>
-      <form class="message-form" id="message-form" method="post" action="/api/contact">
+        </ul></article>
+    </section>
+    <section id="gallery" aria-labelledby="title-gallery" tabindex="-1" data-icon="pic">
+      <h2 id="title-gallery">Gallery</h2>
+      <p>Project artwork from my portfolio. Choose an image to explore the build.</p>
+      <div class="gallery"><a href="#project/DocuMind-AI-RAG-"><span class="art" style="--position:0%"></span>DocuMind AI <svg aria-hidden="true"><use href="#external"/></svg></a><a href="#project/crop-recommendation-system"><span class="art" style="--position:50%"></span>Crop Recommendation <svg aria-hidden="true"><use href="#external"/></svg></a><a href="#project/campusgig"><span class="art" style="--position:100%"></span>CampusGig AI <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    </section>
+    <section id="contact" aria-labelledby="title-contact" tabindex="-1" data-icon="mail">
+      <h2 id="title-contact">Contact</h2>
+      <p>Have a role, a project or a question in mind?</p>
+    <div class="social"><a href="https://www.linkedin.com/in/dattatrayhadke/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Datta-cloud" target="_blank" rel="noopener">GitHub</a><a href="https://leetcode.com/u/DattaHadke/" target="_blank" rel="noopener">LeetCode</a></div>
+    <div class="time">Pune, India <span>·</span> <time></time></div>
+    <button class="pill lantern" type="button"><svg aria-hidden="true"><use href="#lantern"/></svg> Leave a lantern</button>
+    <span role="status" id="lantern-status"></span>
+    <form class="message-form" id="message-form" method="post" action="/api/contact">
         <div class="send-fields">
           <label>Your name<input name="name" autocomplete="name" maxlength="80" placeholder="Full name" required></label>
           <label>Email address<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></label>
@@ -220,12 +241,12 @@
         </button>
         <div class="feedback" role="status" aria-live="polite"></div>
       </form>
-    </div>
-  </section>
+    </section>
+  </div>
+  <footer class="paper">© <span id="year">2026</span> Dattatray Hadke <a href="#/text">Back to top ↑</a></footer>
 </main>
-<footer class="wrap"><span>© <span id="year">2026</span> Dattatray Hadke</span><a href="#home">Back to top <svg class="up"><use href="#arrow"/></svg></a></footer>
 <dialog aria-labelledby="project-title">
-  <button class="icon glass close" aria-label="Close project details" autofocus><svg><use href="#x"/></svg></button>
+  <button class="round close" aria-label="Close project details" autofocus><svg><use href="#x"/></svg></button>
   <div class="details"></div>
 </dialog>
 </body>

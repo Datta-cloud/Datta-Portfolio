@@ -3,7 +3,7 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const svg = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
 const root = document.documentElement;
 const themes = $('.themes');
-const themeColours = { dark: '#051840', light: '#d3eeff', mono: '#090909' };
+const themeColours = { dark: '#211834', light: '#f7e9db', mono: '#090909' };
 function applyTheme(choice) {
   root.dataset.theme = choice;
   themes.querySelector('input[value="' + choice + '"]').checked = true;
@@ -21,46 +21,6 @@ window.addEventListener('storage', event => {
   }
 });
 
-const menu = $('.menu');
-const nav = $('#nav');
-function showMenu(open) {
-  menu.setAttribute('aria-expanded', open);
-  menu.innerHTML = svg(open ? 'x' : 'menu');
-  nav.classList.toggle('open', open);
-}
-menu.onclick = () => showMenu(!nav.classList.contains('open'));
-document.addEventListener('click', event => {
-  if (nav.classList.contains('open') && !event.composedPath().includes(menu)) showMenu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) {
-    showMenu(false);
-    menu.focus();
-  }
-});
-document.addEventListener('focusin', event => {
-  if (nav.classList.contains('open') && !event.target.closest('header')) showMenu(false);
-});
-const sections = $$('#nav a, .tools a').map(link => [link, $(link.hash)]);
-const header = $('header');
-let active, pending;
-function highlight() {
-  pending = false;
-  header.classList.toggle('scrolled', scrollY > 46);
-  const current = innerHeight + scrollY >= root.scrollHeight - 4
-    ? sections.at(-1)[0]
-    : sections.filter(([,section]) => section.getBoundingClientRect().top < 160).pop()?.[0];
-  if (current !== active) {
-    active?.removeAttribute('aria-current');
-    active = current;
-    active?.setAttribute('aria-current', 'location');
-  }
-}
-window.addEventListener('scroll', () => {
-  if (!pending) requestAnimationFrame(highlight);
-  pending = true;
-}, {passive:true});
-window.addEventListener('resize', highlight);
 const time = new Intl.DateTimeFormat('en-IN', {timeZone:'Asia/Kolkata', hour:'numeric', minute:'2-digit'});
 function now() {
   const date = new Date();
@@ -85,6 +45,13 @@ const projects = [
     stack: ['FastAPI', 'Scikit-learn', 'Gemini', 'Open-Meteo', 'Pydantic', 'pytest'],
     detail: 'I trained a Random Forest on 2,200 samples across 22 crops. A second step checks whether the local forecast changes the order of the three candidates. If the forecast is unavailable or the AI suggests a crop outside the shortlist, the app keeps the original ranking. Sheti Mitra answers farming questions in Marathi and English.',
     repo: 'crop-recommendation-system', demo: 'https://crop-recommendation-system-js1c.onrender.com/'
+  },
+  {
+    name: 'CropWise', category: 'Web apps', icon: 'layers', hue: 150,
+    summary: 'Get three crop suggestions from seven readings and revisit past recommendations.',
+    detail: 'I adapted my Python crop advisor to run in Node.js. The JavaScript version matched the Python model’s rankings and scores on all 440 test rows. Express validates the input and MongoDB stores the results, so you can restore an earlier shortlist in React.',
+    stack: ['MongoDB', 'Express', 'React', 'Node.js', 'Random Forest', 'MERN'],
+    repo: 'cropwise-mern', demo: 'https://github.com/Datta-cloud/cropwise-mern#demo', demoName: 'View screenshots'
   },
   {
     name: 'Mental Health Prediction', category: 'ML', icon: 'heart', hue: 339,
@@ -138,15 +105,15 @@ const projects = [
   },
   {
     name: 'Personal Portfolio', category: 'Web apps', icon: 'drop', hue: 221,
-    summary: 'The site you’re on, with liquid glass controls and a searchable project collection.',
-    detail: 'I built this site with HTML, CSS and JavaScript. Individual projects have links you can share directly. The site adapts to different screen sizes and honors reduced motion preferences. GitHub updates deploy through Vercel.',
+    summary: 'Explore my work on an interactive 3D planet or browse a searchable text version.',
+    detail: 'I used a 3D renderer built on the Canvas API to make a small planet you can turn and zoom. Individual projects have links you can share directly. The site adapts to different screen sizes and honors reduced motion preferences. GitHub updates deploy through Vercel.',
     stack: ['HTML', 'CSS', 'JavaScript', 'Canvas', 'Vercel'], repo: 'Datta-Portfolio', demo: '#home'
   }
 ];
 
 const tags = items => items.map(t => '<span>' + t + '</span>').join('');
 const links = p => `
-  <a href="${p.demo}" ${p.demo === '#home' ? '' : 'target="_blank" rel="noopener"'} aria-label="Open ${p.name}">${p.demo === '#home' ? 'Back to home' : 'Open demo'} ${svg('external')}</a>
+  <a href="${p.demo}" ${p.demo === '#home' ? '' : 'target="_blank" rel="noopener"'} aria-label="Open ${p.name}">${p.demo === '#home' ? 'Back to home' : p.demoName || 'Open demo'} ${svg('external')}</a>
   <a href="https://github.com/Datta-cloud/${p.repo}" target="_blank" rel="noopener" aria-label="${p.name} on GitHub">${svg('gh')} GitHub</a>`;
 const artwork = p => `<div class="art" style="--position:${p.art}%" aria-hidden="true"></div>`;
 function card(p) {
@@ -198,6 +165,118 @@ $('.empty button').onclick = () => {
 };
 search.oninput = filter;
 filter();
+
+// Keep one copy of each section. This preserves form drafts, search and
+// focus when moving between the planet view and the printable page.
+const book = $('#book');
+const chapters = $$('.chapters section');
+const chapter = id => chapters.find(node=>node.id===id);
+const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
+const home = $('#world');
+const panel = $('#reader');
+const textMode = () => !root.classList.contains('explore');
+let current,world,origin;
+function route() {
+  const hash = location.hash.slice(1);
+  if (hash.startsWith('project/') && current !== undefined && (!world || !textMode())) return;
+  const parts = hash.replace(/^\//,'').split('/');
+  const text = !world || parts[0] === 'text';
+  let id = (parts[0] === 'text' ? parts[1] : parts[0]) || 'home';
+  if (id==='journey') id='education';
+  if (id==='training') id='achievements';
+  if (parts[0]==='project') id='projects';
+  const target = chapter(id);
+  const changed = id!==current || text!==textMode();
+  current = id;
+  root.classList.toggle('explore',!text);
+  root.classList.toggle('reading',!!target && !text);
+  home.hidden = text;
+  book.hidden = !text;
+  $('.contact-link').href = text?'#/text/contact':'#contact';
+  if (panel.firstElementChild && (panel.firstElementChild!==target || text)) {
+    for(const section of chapters) $('.chapters').append(section);
+  }
+  panel.hidden = text || !target;
+  if (text) {
+    world?.suspend();
+    $$('.skills article').forEach(item=>item.hidden=false);
+    if($('.skills-nav'))$('.skills-nav').hidden=true;
+    if(target) {
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start'});
+    } else window.scrollTo(0,0);
+  } else {
+    if($('.skills-nav'))$('.skills-nav').hidden=false;
+    if (target) {
+      if(!panel.firstElementChild) panel.append(target);
+      if(changed) {
+        target.focus({preventScroll:true});
+        panel.scrollTop=0;
+      }
+    } else if(origin?.isConnected && !dialog.open) {
+      origin.focus({preventScroll:true});
+      origin=null;
+    }
+    if(changed)world.visit(target?.id);
+  }
+  for(const a of $$('[data-section]')){
+    if(a.dataset.section===id)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+  $('.text-link-mode').href = '#/text' + (target?'/'+target.id:'');
+  document.title = (target?$('h2',target).textContent+' · ':'') + 'Dattatray Hadke — AI & Data Science';
+}
+$('.print').onclick=()=>print();
+function startPlanet(scene) {
+  world=scene;
+  root.classList.add('ready');
+  route();
+}
+document.addEventListener('click',event=>{
+  const a=event.target.closest('a');
+  if(!a || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)return;
+  if(a.hasAttribute('data-section') && !root.classList.contains('reading'))origin=a;
+  if(a.hash===location.hash && a.hash && !a.hash.startsWith('#project/'))route();
+});
+window.addEventListener('hashchange',route);
+window.addEventListener('keydown',event=>{
+  if(dialog.open || event.defaultPrevented)return;
+  if(event.key==='Escape'&&!panel.hidden)location.hash='home';
+});
+let beforePrint;
+window.addEventListener('beforeprint',()=>{
+  beforePrint = panel.firstElementChild;
+  if(beforePrint)for(const section of chapters) $('.chapters').append(section);
+});
+window.addEventListener('afterprint',()=>{if(beforePrint)panel.append(beforePrint)});
+function launch(kind,trigger) {
+  if(prefersStill.matches)return;
+  const el=document.createElement('div');
+  el.className='flight '+kind;
+  el.setAttribute('aria-hidden','true');
+  if(kind==='plane')el.innerHTML='<svg viewBox="0 0 64 52"><path fill="#fff1c8" d="M1 20 63 1 32 51 22 31Z"/><path fill="#e99c65" d="M22 31 63 1 28 37 18 43Z"/><path fill="#ba6659" d="M18 43 23 34 28 37Z"/></svg>';
+  const rect=trigger.getBoundingClientRect();
+  el.style.left=clampToViewport(rect.left+rect.width/2,innerWidth)+'px';
+  el.style.top=clampToViewport(rect.top,innerHeight)+'px';
+  document.body.append(el);
+  el.onanimationend=()=>el.remove();
+  setTimeout(()=>el.remove(),8000);
+}
+function clampToViewport(n,w){return Math.max(38,Math.min(w-38,n))}
+function flyMail(){launch('plane',$('#message-form button'))}
+let lanterns = 0;
+try {lanterns=Number(localStorage.getItem('dhLanterns'))||0}catch {}
+function lanternStatus(){
+  if(lanterns)$('#lantern-status').textContent=lanterns+(lanterns===1?' lantern':' lanterns')+' from this device';
+}
+lanternStatus();
+$('.lantern').onclick=event=>{
+  launch('wish',event.currentTarget);
+  lanterns++;
+  try{localStorage.setItem('dhLanterns',lanterns)}catch {}
+  lanternStatus();
+  world?.release();
+};
 
 // Project fragments also work when a recruiter follows a shared link.
 const dialog = $('dialog');
@@ -255,7 +334,7 @@ $('.close').onclick = () => dialog.close();
 dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
 window.addEventListener('hashchange', openProject);
 openProject();
-highlight();
+
 
 const messageForm = $('#message-form');
 messageForm.addEventListener('submit', async event => {
@@ -281,6 +360,7 @@ messageForm.addEventListener('submit', async event => {
     const result = await response.json();
     if (response.status === 201 && result.saved) {
       messageForm.reset();
+      flyMail();
       feedback.textContent = 'Message sent. Thanks for reaching out!';
     } else {
       feedback.textContent = result.error || 'Please try again or contact me on LinkedIn.';
@@ -293,3 +373,4 @@ messageForm.addEventListener('submit', async event => {
     $('span', button).textContent = 'Send message';
   }
 });
+route();
